@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중2 과학: 전류와 전압 개념 확인 퀴즈</title>
+  <style>
+    /* 기본 디자인 토큰 및 변수 설정 */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* 헤더 영역 */
+    .quiz-header {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .status-badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-progress {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-score {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 문항 번호 내비게이션 */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      transform: scale(1.06);
+    }
+
+    .nav-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .nav-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* 메인 카드 */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .concept-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hint-toggle-btn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hint-toggle-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .hint-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      color: #92400e;
+      display: none;
+    }
+
+    .hint-box.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    /* 객관식 선지 리스트 */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: var(--transition);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct-choice {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.correct-choice .option-num {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong-choice .option-num {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* 즉시 피드백 및 해설 영역 */
+    .feedback-section {
+      display: none;
+      margin-top: 16px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-section.visible {
+      display: block;
+    }
+
+    .feedback-banner {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-banner.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .feedback-banner.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-detail {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .correct-supplement {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      color: #14532d;
+      font-size: 0.93rem;
+    }
+
+    .all-exp-toggle {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .all-exp-toggle:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .all-explanations {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .all-explanations.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .exp-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      background: var(--bg-card);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-item.exp-correct {
+      background: #f7fee7;
+    }
+
+    .exp-item-header {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .exp-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .exp-tag.ok {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .exp-tag.no {
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    /* 하단 컨트롤 버튼 */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+
+    /* 결과 요약 화면 */
+    .result-view {
+      display: none;
+    }
+
+    .result-view.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 5px solid var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-percent {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .result-message {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .result-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .tag-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .tag-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .tag-stat {
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .tag-stat.good {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .tag-stat.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-card);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-q-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .review-status {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .review-status.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .review-status.no {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .review-status.skip {
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .review-answers {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 모바일 반응형 조정 */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+      .quiz-header, .card {
+        padding: 18px 16px;
+      }
+      .quiz-title {
+        font-size: 1.1rem;
+      }
+      .question-text {
+        font-size: 1.05rem;
+      }
+      .option-btn {
+        padding: 12px 14px;
+        font-size: 0.93rem;
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group {
+        justify-content: space-between;
+      }
+      .btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 헤더 -->
+    <header class="quiz-header">
+      <div class="header-top">
+        <h1 class="quiz-title">중2 과학: 전류와 전압 개념 확인 퀴즈</h1>
+        <div class="status-badges">
+          <span class="badge badge-progress" id="progressText">1 / 10</span>
+          <span class="badge badge-score" id="scoreText">맞힌 개수: 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </header>
+
+    <!-- 문항 번호 내비게이션 -->
+    <nav class="nav-strip" id="navStrip" aria-label="문항 이동"></nav>
+
+    <!-- 퀴즈 풀이 화면 -->
+    <main class="card" id="quizView">
+      <div class="question-meta">
+        <span class="concept-tag" id="conceptTag">개념 태그</span>
+        <button type="button" class="hint-toggle-btn" id="hintToggleBtn">💡 힌트 보기</button>
+      </div>
+
+      <div class="hint-box" id="hintBox"></div>
+
+      <h2 class="question-text" id="questionText"></h2>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <!-- 즉시 피드백 및 해설 영역 -->
+      <section class="feedback-section" id="feedbackSection">
+        <div class="feedback-banner" id="feedbackBanner">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-detail" id="feedbackDetail"></div>
+          <div class="correct-supplement hidden" id="correctSupplement"></div>
+        </div>
+
+        <button type="button" class="all-exp-toggle" id="allExpToggleBtn">모든 선지 해설 보기 ▼</button>
+        <div class="all-explanations" id="allExplanations"></div>
+      </section>
+
+      <!-- 하단 이동 버튼 -->
+      <div class="action-bar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="prevBtn">← 이전</button>
+          <button type="button" class="btn btn-secondary" id="skipBtn">건너뛰기</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="nextBtn">다음 →</button>
+          <button type="button" class="btn btn-success" id="finishBtn">결과 확인하기</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 결과 요약 화면 -->
+    <section class="card result-view" id="resultView">
+      <div class="score-hero">
+        <div class="score-circle">
+          <span class="score-big" id="finalScore">0 / 10</span>
+          <span class="score-percent" id="finalPercent">0%</span>
+        </div>
+        <div class="result-message" id="resultMessage"></div>
+        <div class="result-sub" id="resultSub"></div>
+      </div>
+
+      <h3 class="section-title">📊 개념 영역별 정답 현황</h3>
+      <div class="tag-grid" id="tagGrid"></div>
+
+      <h3 class="section-title">📝 문항별 풀이 리뷰</h3>
+      <div class="review-list" id="reviewList"></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="retryWrongBtn">틀린 문제만 다시 풀기</button>
+        <button type="button" class="btn btn-secondary" id="restartAllBtn">전체 처음부터 다시 풀기</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 10개 문항 데이터 (요청된 문항, 정답, 오개념 해설 정확히 반영)
+    const quizData = [
+      {
+        id: 1,
+        tag: "전류와 전자의 방향",
+        question: "도선에 전지가 연결되어 전류가 흐를 때, 전류의 방향과 도선 속 자유 전자의 이동 방향을 바르게 짝지은 것은?",
+        hint: "전류의 방향은 전자가 발견되기 전에 먼저 약속으로 정해졌으며, 음(-)전하를 띤 자유 전자는 반대로 움직입니다.",
+        options: [
+          {
+            text: "전류는 (+)극에서 (-)극, 자유 전자는 (-)극에서 (+)극",
+            isCorrect: true,
+            explanation: "정답입니다. 전류는 전지의 (+)극에서 (-)극으로 흐른다고 약속하며, (-)전하를 띤 자유 전자는 전기력에 의해 (-)극에서 (+)극으로 이동합니다."
+          },
+          {
+            text: "전류는 (+)극에서 (-)극, 자유 전자도 (+)극에서 (-)극",
+            isCorrect: false,
+            explanation: "전류와 자유 전자의 이동 방향이 같다고 착각하는 오개념입니다. (-)전하를 띤 자유 전자는 (+)극에 끌리므로 전류와 반대 방향으로 이동합니다."
+          },
+          {
+            text: "전류는 (-)극에서 (+)극, 자유 전자는 (+)극에서 (-)극",
+            isCorrect: false,
+            explanation: "전류의 방향과 자유 전자의 이동 방향을 서로 반대로 바꾼 오답입니다. 전류는 (+)극에서 (-)극으로 흐릅니다."
+          },
+          {
+            text: "전류는 (-)극에서 (+)극, 자유 전자도 (-)극에서 (+)극",
+            isCorrect: false,
+            explanation: "자유 전자의 이동 방향을 곧바로 전류의 방향으로 오해한 경우입니다. 전류의 방향은 역사적 약속에 따라 (+)극에서 (-)극으로 정의합니다."
+          }
+        ]
+      },
+      {
+        id: 2,
+        tag: "자유 전자의 운동",
+        question: "스위치가 열려 있어 전류가 흐르지 않는 구리 도선 내부의 자유 전자 상태로 가장 옳은 설명은?",
+        hint: "전류가 흐르지 않는다는 것은 '알짜 이동'이 없다는 뜻이지, 입자들이 완전히 얼어붙어 있다는 뜻은 아닙니다.",
+        options: [
+          {
+            text: "자유 전자가 도선 내부의 한 자리에 완전히 정지해 있다.",
+            isCorrect: false,
+            explanation: "전류가 0이면 전자도 멈춰 있다고 생각하는 대표적인 오개념입니다. 전류가 흐르지 않을 때도 자유 전자는 열운동으로 여러 방향으로 끊임없이 움직입니다."
+          },
+          {
+            text: "자유 전자가 여러 방향으로 불규칙하게 운동하고 있다.",
+            isCorrect: true,
+            explanation: "정답입니다. 전류가 흐르지 않는 도선 속에서도 자유 전자는 정지해 있지 않고 사방으로 불규칙하게 운동하므로 한쪽 방향으로의 알짜 흐름이 0이 됩니다."
+          },
+          {
+            text: "구리 도선 내부에는 자유 전자가 존재하지 않고 전지를 연결할 때 공급된다.",
+            isCorrect: false,
+            explanation: "전지가 전자를 새로 만들어 도선에 채워 넣는다는 오개념입니다. 금속 도선 자체에 이미 수많은 자유 전자가 들어 있으며, 전지는 이들을 밀어주는 역할만 합니다."
+          },
+          {
+            text: "자유 전자가 (-)극 방향을 향해 매우 느린 속도로 이동하고 있다.",
+            isCorrect: false,
+            explanation: "스위치가 열려 회로가 끊어져 있으면 전기력이 작용해 일정한 방향으로 흐르지 못하고 무작위로 움직입니다."
+          }
+        ]
+      },
+      {
+        id: 3,
+        tag: "전하량 보존 법칙",
+        question: "전지 1개와 전구 1개를 도선으로 연결한 단일 회로에 불이 밝게 켜져 있다. 전류의 방향을 기준으로 전구에 들어가기 전 지점(A)과 전구를 지나온 뒤 지점(B)의 전류에 대한 설명으로 옳은 것은?",
+        hint: "전구에서 빛과 열로 전환되어 줄어드는 것은 '전기 에너지'이지, 도선을 지나는 전하(전류) 자체가 아닙니다.",
+        options: [
+          {
+            text: "전류가 전구에서 빛과 열로 일부 소모되므로 B의 전류 세기가 A보다 작다.",
+            isCorrect: false,
+            explanation: "'전류 부분 소모' 오개념입니다. 전구에서 소비되는 것은 전류가 아니라 전기 에너지입니다. 전하량 보존 법칙에 따라 전구에 들어간 전하량과 나온 전하량은 같습니다."
+          },
+          {
+            text: "전류가 전구를 켜는 데 모두 사용되므로 B 지점에는 전류가 흐르지 않는다.",
+            isCorrect: false,
+            explanation: "'전류 완전 소모' 오개념입니다. 만약 전구를 지난 뒤 전류가 0이 된다면 회로 전체에 전류가 순환할 수 없어 불 자체가 켜지지 않습니다."
+          },
+          {
+            text: "전류는 전구에서 소모되지 않아 A와 B의 전류 세기가 같다.",
+            isCorrect: true,
+            explanation: "정답입니다. 전하량 보존 법칙에 따라 전하는 회로 도중에 사라지거나 새로 생기지 않으므로, 단일 회로에서는 전구를 지나기 전(A)과 지난 후(B)의 전류 세기가 같습니다."
+          },
+          {
+            text: "도선 속 자유 전자가 전구 필라멘트에서 사라지므로 B의 전류 세기가 A보다 작다.",
+            isCorrect: false,
+            explanation: "'자유 전자 소모' 오개념입니다. 자유 전자는 전구 필라멘트 원자와 충돌하며 에너지를 전달할 뿐, 전자 자체가 사라지지 않으므로 전류 세기는 유지됩니다."
+          }
+        ]
+      },
+      {
+        id: 4,
+        tag: "전류의 단위와 전하량",
+        question: "어떤 도선에 500 mA의 전류가 흐르고 있다. 이를 암페어(A) 단위로 바르게 나타낸 값과, 전류의 세기가 2배로 커졌을 때 같은 시간 동안 도선의 한 단면을 지나는 전하량의 변화는?",
+        hint: "1 A = 1000 mA이며, 전류의 세기는 1초 동안 도선의 한 단면을 지나는 전하량에 비례합니다.",
+        options: [
+          {
+            text: "5 A, 전하량이 2배가 된다.",
+            isCorrect: false,
+            explanation: "1 A를 100 mA로 잘못 환산한 실수입니다. 접두어 밀리(m)는 1/1000을 뜻하므로 500 mA = 0.5 A입니다."
+          },
+          {
+            text: "0.05 A, 전하량이 2배가 된다.",
+            isCorrect: false,
+            explanation: "단위 환산 시 소수점을 한 자리 더 왼쪽으로 옮긴 오류입니다. 500 ÷ 1000 = 0.5 A입니다."
+          },
+          {
+            text: "0.5 A, 전하량이 1/2배가 된다.",
+            isCorrect: false,
+            explanation: "전류와 전하량의 관계를 반비례로 오해했습니다. 같은 시간 동안 지나는 전하량이 많을수록 전류가 세므로 전하량도 2배가 됩니다."
+          },
+          {
+            text: "0.5 A, 전하량이 2배가 된다.",
+            isCorrect: true,
+            explanation: "정답입니다. 1 A = 1000 mA이므로 500 mA = 0.5 A이며, 전류의 세기는 같은 시간 동안 지나는 전하량에 비례하므로 전류가 2배가 되면 전하량도 2배가 됩니다."
+          }
+        ]
+      },
+      {
+        id: 5,
+        tag: "물의 흐름 모형 비유",
+        question: "전기 회로를 물의 흐름 모형에 비유할 때, '전압'과 '전류'에 해당하는 요소를 순서대로 바르게 짝지은 것은?",
+        hint: "물을 흐르게 만드는 원인이 무엇이고, 실제로 흘러가는 현상이 무엇인지 떠올려 보세요.",
+        options: [
+          {
+            text: "물의 높이차(수압) - 물의 흐름",
+            isCorrect: true,
+            explanation: "정답입니다. 물을 흐르게 하는 원동력인 '물의 높이차(수압)'는 전압에, 파이프를 따라 실제로 흐르는 '물의 흐름'은 전류에 비유됩니다."
+          },
+          {
+            text: "물의 흐름 - 물의 높이차(수압)",
+            isCorrect: false,
+            explanation: "전압과 전류의 비유 대상을 서로 반대로 짝지은 오답입니다. 전압은 흐름을 일으키는 능력(수압)이고, 전류는 흐름 그 자체입니다."
+          },
+          {
+            text: "펌프 - 물레방아",
+            isCorrect: false,
+            explanation: "펌프는 높이차를 유지해 주는 '전지'에, 물레방아는 에너지를 소비하는 '전구(저항)'에 비유됩니다."
+          },
+          {
+            text: "물의 양 - 파이프의 굵기",
+            isCorrect: false,
+            explanation: "물의 양은 '전하량'에, 파이프의 굵기나 좁은 관은 흐름을 방해하는 '전기 저항'에 비유됩니다."
+          }
+        ]
+      },
+      {
+        id: 6,
+        tag: "전압과 전류의 관계",
+        question: "새 1.5 V 건전지 하나가 책상 위에 놓여 있고 어떤 회로에도 연결되어 있지 않다. 이때 건전지 양극 사이의 전압과 전류에 대한 설명으로 옳은 것은?",
+        hint: "수도꼭지를 잠가 물이 흐르지 않더라도 수도관 안에는 수압이 걸려 있습니다.",
+        options: [
+          {
+            text: "전압은 0 V이고, 전류는 흐르지 않는다.",
+            isCorrect: false,
+            explanation: "전류가 흐르지 않으면 전압도 0이라고 생각하는 흔한 오개념입니다. 건전지 자체의 화학적 특성으로 양극 사이에는 이미 1.5 V의 전압이 유지되고 있습니다."
+          },
+          {
+            text: "전압은 1.5 V이고, 전류는 흐르지 않는다.",
+            isCorrect: true,
+            explanation: "정답입니다. 건전지는 회로에 연결되지 않아도 전류를 흐르게 할 수 있는 능력인 1.5 V의 전압을 가지고 있으며, 닫힌 회로가 아니므로 전류는 흐르지 않습니다."
+          },
+          {
+            text: "전압은 1.5 V이고, 내부에 일정한 전류가 계속 흐르고 있다.",
+            isCorrect: false,
+            explanation: "전압이 존재하면 무조건 전류가 흐른다고 착각하는 오개념입니다. 전류가 흐르려면 전압뿐만 아니라 끊기지 않은 닫힌 회로가 필요합니다."
+          },
+          {
+            text: "전압은 0 V이지만, 도선을 연결하는 순간 1.5 V의 전압이 새로 생긴다.",
+            isCorrect: false,
+            explanation: "전압이 회로를 연결할 때 비로소 생성된다고 오해한 경우입니다. 전압은 건전지 양극 사이에 원래 존재합니다."
+          }
+        ]
+      },
+      {
+        id: 7,
+        tag: "전류계 사용법",
+        question: "회로에 흐르는 전류의 세기를 측정하기 위해 전류계를 사용할 때 지켜야 할 올바른 방법은?",
+        hint: "전류계는 내부 저항이 매우 작아서 전구와 나란히 두거나 전지에 바로 꽂으면 위험합니다.",
+        options: [
+          {
+            text: "회로에 병렬로 연결하고, 전지에 직접 연결하여 최대 전류를 확인한다.",
+            isCorrect: false,
+            explanation: "전압계와 연결 방식을 혼동했습니다. 전류계는 내부 저항이 매우 작아 병렬 연결하거나 전지에 직접 연결하면 과도한 전류가 흘러 고장 납니다."
+          },
+          {
+            text: "회로에 직렬로 연결하되, 전류계의 (+)단자를 전지의 (-)극 쪽에 연결한다.",
+            isCorrect: false,
+            explanation: "극성을 반대로 연결한 오류입니다. 전류계의 (+)단자는 전지의 (+)극 쪽에, (-)단자는 (-)극 쪽에 연결해야 바늘이 정상 방향으로 움직입니다."
+          },
+          {
+            text: "회로에 직렬로 연결하고, 전지에 직접 연결하지 않는다.",
+            isCorrect: true,
+            explanation: "정답입니다. 전류계는 측정하려는 지점에 직렬로 연결해야 같은 전류가 흐르며, 내부 저항이 매우 작으므로 전지에 직접 연결하면 안 됩니다."
+          },
+          {
+            text: "회로에 직렬로 연결하고, 측정값의 크기를 모를 때는 가장 작은 (-)단자부터 연결한다.",
+            isCorrect: false,
+            explanation: "단자 선택 순서가 반대입니다. 전류의 세기를 모를 때는 바늘이 눈금 범위를 넘어 고장 나지 않도록 가장 큰 값의 (-)단자부터 연결해야 합니다."
+          }
+        ]
+      },
+      {
+        id: 8,
+        tag: "전압계 사용법과 눈금 읽기",
+        question: "전압계의 (-)단자 중 15 V 단자에 도선을 연결하여 전구 양단의 전압을 측정했더니, 바늘이 전체 눈금의 딱 절반을 가리켰다. 이때 전압계의 연결 방식과 측정된 전압 값은?",
+        hint: "전압계는 두 지점 사이의 전기적 높이차를 재며, 연결한 (-)단자가 전체 눈금의 최댓값이 됩니다.",
+        options: [
+          {
+            text: "전구와 직렬 연결, 7.5 V",
+            isCorrect: false,
+            explanation: "눈금은 바르게 읽었지만 연결 방식을 전류계와 혼동했습니다. 전압계는 측정 대상인 전구와 병렬로 연결해야 합니다."
+          },
+          {
+            text: "전구와 병렬 연결, 1.5 V",
+            isCorrect: false,
+            explanation: "15 V 단자에 연결해 놓고 3 V 단자의 눈금(최댓값 3 V의 절반인 1.5 V)을 잘못 읽은 실수입니다."
+          },
+          {
+            text: "전구와 병렬 연결, 150 V",
+            isCorrect: false,
+            explanation: "15 V 단자가 아니라 300 V 단자의 눈금(최댓값 300 V의 절반인 150 V)을 잘못 읽은 실수입니다."
+          },
+          {
+            text: "전구와 병렬 연결, 7.5 V",
+            isCorrect: true,
+            explanation: "정답입니다. 전압계는 전구 양단에 병렬로 연결하며, 15 V 단자를 선택했을 때 최댓값이 15 V이므로 전체 눈금의 절반은 7.5 V입니다."
+          }
+        ]
+      },
+      {
+        id: 9,
+        tag: "병렬 회로와 전하량 보존",
+        question: "전지에서 나온 도선에 0.6 A의 전류가 흐르다가 두 갈래(A, B)로 나뉘어 서로 다른 두 전구에 연결된 뒤 다시 한 지점(C)으로 합쳐진다. A 갈래에 0.2 A의 전류가 흐를 때, B 갈래와 C 지점에 흐르는 전류의 세기는?",
+        hint: "강물이 두 갈래로 갈라졌다가 다시 하나로 합쳐질 때, 물의 총량은 사라지지 않습니다.",
+        options: [
+          {
+            text: "B는 0.6 A, C는 0.6 A",
+            isCorrect: false,
+            explanation: "도선이 갈라져도 원래 전류(0.6 A)가 그대로 각 갈래에 흐른다고 착각한 오개념입니다. 갈라진 전류의 합이 원래 전류(0.6 A)와 같아야 합니다."
+          },
+          {
+            text: "B는 0.4 A, C는 0.6 A",
+            isCorrect: true,
+            explanation: "정답입니다. 전하량 보존 법칙에 따라 갈라진 두 갈래의 전류 합은 원래 전류와 같으므로 B = 0.6 A - 0.2 A = 0.4 A이며, 다시 합쳐진 C 지점은 0.6 A가 됩니다."
+          },
+          {
+            text: "B는 0.2 A, C는 0.4 A",
+            isCorrect: false,
+            explanation: "두 갈래에 항상 같은 전류가 흐르고 전구에서 일부가 소모된다고 오해한 경우입니다. 두 전구가 다르면 전류가 다르게 나뉠 수 있으며 총합은 보존됩니다."
+          },
+          {
+            text: "B는 0.4 A, C는 0.2 A",
+            isCorrect: false,
+            explanation: "B 갈래의 전류는 바르게 구했으나, 전구들을 지나 합쳐진 뒤에는 전류가 소모되어 줄어든다는 오개념이 반영된 오답입니다."
+          }
+        ]
+      },
+      {
+        id: 10,
+        tag: "옴의 법칙과 저항의 성질",
+        question: "길이, 굵기, 온도가 변하지 않는 동일한 니크롬선에 걸어 주는 전압을 3 V에서 6 V로 2배 높였다. 이때 니크롬선에 흐르는 전류의 세기와 니크롬선의 전기 저항의 변화로 옳은 것은?",
+        hint: "전기 저항은 물질의 종류, 길이, 굵기, 온도에 의해 결정되는 고유한 성질입니다.",
+        options: [
+          {
+            text: "전류는 2배가 되고, 저항도 2배가 된다.",
+            isCorrect: false,
+            explanation: "저항 = 전압 / 전류 식만 보고 전압이 2배가 되면 저항도 2배가 된다고 오해하는 대표적인 오개념입니다. 같은 니크롬선의 저항은 일정합니다."
+          },
+          {
+            text: "전류는 변하지 않고, 저항이 2배가 된다.",
+            isCorrect: false,
+            explanation: "전압을 높여도 저항이 커져서 전류를 막는다고 착각한 오개념입니다. 저항이 일정하므로 전압이 2배가 되면 전류도 2배가 됩니다."
+          },
+          {
+            text: "전류는 2배가 되고, 저항은 변하지 않는다.",
+            isCorrect: true,
+            explanation: "정답입니다. 동일한 조건의 니크롬선은 전기 저항이 일정하게 유지되며, 옴의 법칙에 따라 전류의 세기는 전압에 비례하므로 2배가 됩니다."
+          },
+          {
+            text: "전류는 1/2배가 되고, 저항은 2배가 된다.",
+            isCorrect: false,
+            explanation: "전압과 전류가 반비례하고 저항이 전압에 비례한다고 혼동한 오답입니다. 저항이 일정할 때 전류는 전압에 비례합니다."
+          }
+        ]
+      }
+    ];
+
+    // 앱 상태 관리
+    let activeIndices = quizData.map((_, idx) => idx); // 현재 세션에서 풀 문항 인덱스 목록
+    let currentStep = 0; // activeIndices 내에서의 현재 위치
+    let userAnswers = {}; // { [questionId]: selectedOptionIndex }
+    let hintOpen = false;
+    let allExpOpen = false;
+
+    // DOM 요소 참조
+    const progressText = document.getElementById("progressText");
+    const scoreText = document.getElementById("scoreText");
+    const progressBar = document.getElementById("progressBar");
+    const navStrip = document.getElementById("navStrip");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+
+    const conceptTag = document.getElementById("conceptTag");
+    const hintToggleBtn = document.getElementById("hintToggleBtn");
+    const hintBox = document.getElementById("hintBox");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+
+    const feedbackSection = document.getElementById("feedbackSection");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+    const correctSupplement = document.getElementById("correctSupplement");
+    const allExpToggleBtn = document.getElementById("allExpToggleBtn");
+    const allExplanations = document.getElementById("allExplanations");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+
+    const finalScore = document.getElementById("finalScore");
+    const finalPercent = document.getElementById("finalPercent");
+    const resultMessage = document.getElementById("resultMessage");
+    const resultSub = document.getElementById("resultSub");
+    const tagGrid = document.getElementById("tagGrid");
+    const reviewList = document.getElementById("reviewList");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const restartAllBtn = document.getElementById("restartAllBtn");
+
+    // 현재 세션에서 맞힌 개수 및 응답 개수 계산
+    function getSessionStats() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      activeIndices.forEach((qIdx) => {
+        const q = quizData[qIdx];
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (q.options[ans].isCorrect) {
+            correctCount++;
+          }
+        }
+      });
+      return { correctCount, answeredCount, total: activeIndices.length };
+    }
+
+    // 상단 헤더 업데이트
+    function updateHeader() {
+      const { correctCount, answeredCount, total } = getSessionStats();
+      progressText.textContent = `${currentStep + 1} / ${total}`;
+      scoreText.textContent = `맞힌 개수: ${correctCount}`;
+      const percent = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    // 문항 번호 내비게이션 렌더링
+    function renderNavStrip() {
+      navStrip.innerHTML = "";
+      activeIndices.forEach((qIdx, stepIdx) => {
+        const q = quizData[qIdx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = q.id;
+        btn.setAttribute("aria-label", `${q.id}번 문항으로 이동`);
+
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          btn.classList.add(q.options[ans].isCorrect ? "correct" : "wrong");
+        }
+        if (stepIdx === currentStep) {
+          btn.classList.add("current");
+        }
+
+        btn.addEventListener("click", () => {
+          currentStep = stepIdx;
+          hintOpen = false;
+          allExpOpen = false;
+          renderQuestion();
+        });
+
+        navStrip.appendChild(btn);
+      });
+    }
+
+    // 현재 문항 렌더링
+    function renderQuestion() {
+      quizView.classList.remove("hidden");
+      navStrip.classList.remove("hidden");
+      resultView.classList.remove("visible");
+
+      const q = quizData[activeIndices[currentStep]];
+      const selectedIdx = userAnswers[q.id];
+      const isAnswered = selectedIdx !== undefined;
+
+      conceptTag.textContent = `# ${q.tag}`;
+      questionText.textContent = `${q.id}. ${q.question}`;
+
+      // 힌트 상태 초기화
+      hintBox.textContent = `💡 힌트: ${q.hint}`;
+      hintBox.classList.toggle("visible", hintOpen);
+      hintToggleBtn.textContent = hintOpen ? "💡 힌트 숨기기" : "💡 힌트 보기";
+
+      // 선지 버튼 생성
+      optionsList.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = isAnswered;
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "option-num";
+        numSpan.textContent = idx + 1;
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(numSpan);
+        btn.appendChild(textSpan);
+
+        if (isAnswered) {
+          if (opt.isCorrect) {
+            btn.classList.add("correct-choice");
+          } else if (idx === selectedIdx) {
+            btn.classList.add("wrong-choice");
+          }
+        } else {
+          btn.addEventListener("click", () => handleSelectOption(idx));
+        }
+
+        optionsList.appendChild(btn);
+      });
+
+      // 피드백 및 해설 영역 렌더링
+      if (isAnswered) {
+        renderFeedback(q, selectedIdx);
+      } else {
+        feedbackSection.classList.remove("visible");
+      }
+
+      // 하단 버튼 활성화 상태
+      prevBtn.disabled = currentStep === 0;
+      const isLast = currentStep === activeIndices.length - 1;
+      nextBtn.classList.toggle("hidden", isLast);
+      skipBtn.classList.toggle("hidden", isAnswered || isLast);
+
+      updateHeader();
+      renderNavStrip();
+    }
+
+    // 선지 선택 처리
+    function handleSelectOption(optionIdx) {
+      const q = quizData[activeIndices[currentStep]];
+      userAnswers[q.id] = optionIdx;
+      allExpOpen = false;
+      renderQuestion();
+    }
+
+    // 즉시 피드백 및 전체 선지 해설 렌더링
+    function renderFeedback(q, selectedIdx) {
+      const selectedOpt = q.options[selectedIdx];
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctOpt = q.options[correctIdx];
+
+      feedbackSection.classList.add("visible");
+      feedbackBanner.className = `feedback-banner ${selectedOpt.isCorrect ? "is-correct" : "is-wrong"}`;
+
+      if (selectedOpt.isCorrect) {
+        feedbackTitle.textContent = "✅ 정답입니다!";
+        feedbackDetail.textContent = selectedOpt.explanation;
+        correctSupplement.classList.add("hidden");
+      } else {
+        feedbackTitle.textContent = "❌ 아쉽지만 오답입니다.";
+        feedbackDetail.textContent = `[선택한 ${selectedIdx + 1}번 선지 분석] ${selectedOpt.explanation}`;
+        correctSupplement.classList.remove("hidden");
+        correctSupplement.innerHTML = `<strong>✔ 정답 (${correctIdx + 1}번): ${correctOpt.text}</strong><br>${correctOpt.explanation}`;
+      }
+
+      // 모든 선지 해설 목록 구성
+      allExplanations.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const item = document.createElement("div");
+        item.className = `exp-item ${opt.isCorrect ? "exp-correct" : ""}`;
+        const tagHtml = opt.isCorrect
+          ? `<span class="exp-tag ok">정답</span>`
+          : `<span class="exp-tag no">오답</span>`;
+        item.innerHTML = `
+          <div class="exp-item-header">${idx + 1}번. ${opt.text} ${tagHtml}</div>
+          <div>${opt.explanation}</div>
+        `;
+        allExplanations.appendChild(item);
+      });
+
+      allExplanations.classList.toggle("visible", allExpOpen);
+      allExpToggleBtn.textContent = allExpOpen ? "모든 선지 해설 접기 ▲" : "모든 선지 해설 보기 ▼";
+    }
+
+    // 결과 요약 화면 렌더링
+    function showResults() {
+      quizView.classList.add("hidden");
+      navStrip.classList.add("hidden");
+      resultView.classList.add("visible");
+
+      const { correctCount, answeredCount, total } = getSessionStats();
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      finalScore.textContent = `${correctCount} / ${total}`;
+      finalPercent.textContent = `정답률 ${percent}%`;
+      progressBar.style.width = "100%";
+      progressText.textContent = "완료";
+      scoreText.textContent = `맞힌 개수: ${correctCount}`;
+
+      // 맞춤형 격려 메시지
+      if (percent === 100) {
+        resultMessage.textContent = "🎉 완벽합니다! 전류와 전압 핵심 개념을 정확히 이해하고 있어요.";
+      } else if (percent >= 80) {
+        resultMessage.textContent = "👏 아주 잘했어요! 헷갈린 몇 가지 개념만 다시 점검하면 완벽해요.";
+      } else if (percent >= 50) {
+        resultMessage.textContent = "👍 좋은 출발이에요! 틀린 문제의 오개념 해설을 꼼꼼히 읽어 보세요.";
+      } else {
+        resultMessage.textContent = "💪 괜찮아요! 오개념을 바로잡는 과정이 실력을 키우는 가장 좋은 방법입니다.";
+      }
+      resultSub.textContent = `총 ${total}문항 중 ${answeredCount}문항 응답, ${correctCount}문항 정답`;
+
+      // 개념 영역별(태그별) 정답 현황
+      const tagMap = {};
+      activeIndices.forEach((qIdx) => {
+        const q = quizData[qIdx];
+        if (!tagMap[q.tag]) {
+          tagMap[q.tag] = { correct: 0, total: 0 };
+        }
+        tagMap[q.tag].total++;
+        const ans = userAnswers[q.id];
+        if (ans !== undefined && q.options[ans].isCorrect) {
+          tagMap[q.tag].correct++;
+        }
+      });
+
+      tagGrid.innerHTML = "";
+      Object.entries(tagMap).forEach(([tag, stat]) => {
+        const card = document.createElement("div");
+        card.className = "tag-card";
+        const isGood = stat.correct === stat.total;
+        card.innerHTML = `
+          <span class="tag-name">${tag}</span>
+          <span class="tag-stat ${isGood ? "good" : "bad"}">${stat.correct} / ${stat.total}</span>
+        `;
+        tagGrid.appendChild(card);
+      });
+
+      // 문항별 리뷰 목록
+      reviewList.innerHTML = "";
+      let wrongCount = 0;
+      activeIndices.forEach((qIdx) => {
+        const q = quizData[qIdx];
+        const ans = userAnswers[q.id];
+        const correctIdx = q.options.findIndex((o) => o.isCorrect);
+        const correctOpt = q.options[correctIdx];
+
+        let statusClass = "skip";
+        let statusLabel = "미응답";
+        let userAnswerText = "선택하지 않음";
+
+        if (ans !== undefined) {
+          userAnswerText = `${ans + 1}번. ${q.options[ans].text}`;
+          if (q.options[ans].isCorrect) {
+            statusClass = "ok";
+            statusLabel = "정답";
+          } else {
+            statusClass = "no";
+            statusLabel = "오답";
+            wrongCount++;
+          }
+        } else {
+          wrongCount++;
+        }
+
+        const item = document.createElement("div");
+        item.className = "review-item";
+        item.innerHTML = `
+          <div class="review-header">
+            <span class="concept-tag"># ${q.tag}</span>
+            <span class="review-status ${statusClass}">${statusLabel}</span>
+          </div>
+          <div class="review-q-title">${q.id}. ${q.question}</div>
+          <div class="review-answers">
+            <div><strong>내 답안:</strong> ${userAnswerText}</div>
+            <div><strong>정답:</strong> ${correctIdx + 1}번. ${correctOpt.text}</div>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      // 틀린(또는 미응답) 문제가 없으면 '틀린 문제만 다시 풀기' 버튼 숨김
+      retryWrongBtn.classList.toggle("hidden", wrongCount === 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 이벤트 리스너 연결
+    hintToggleBtn.addEventListener("click", () => {
+      hintOpen = !hintOpen;
+      hintBox.classList.toggle("visible", hintOpen);
+      hintToggleBtn.textContent = hintOpen ? "💡 힌트 숨기기" : "💡 힌트 보기";
+    });
+
+    allExpToggleBtn.addEventListener("click", () => {
+      allExpOpen = !allExpOpen;
+      allExplanations.classList.toggle("visible", allExpOpen);
+      allExpToggleBtn.textContent = allExpOpen ? "모든 선지 해설 접기 ▲" : "모든 선지 해설 보기 ▼";
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        hintOpen = false;
+        allExpOpen = false;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentStep < activeIndices.length - 1) {
+        currentStep++;
+        hintOpen = false;
+        allExpOpen = false;
+        renderQuestion();
+      }
+    });
+
+    skipBtn.addEventListener("click", () => {
+      if (currentStep < activeIndices.length - 1) {
+        currentStep++;
+        hintOpen = false;
+        allExpOpen = false;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+
+    retryWrongBtn.addEventListener("click", () => {
+      // 틀렸거나 풀지 않은 문항만 추려서 새 세션 시작
+      const wrongIndices = activeIndices.filter((qIdx) => {
+        const q = quizData[qIdx];
+        const ans = userAnswers[q.id];
+        return ans === undefined || !q.options[ans].isCorrect;
+      });
+
+      if (wrongIndices.length === 0) return;
+
+      wrongIndices.forEach((qIdx) => {
+        delete userAnswers[quizData[qIdx].id];
+      });
+
+      activeIndices = wrongIndices;
+      currentStep = 0;
+      hintOpen = false;
+      allExpOpen = false;
+      renderQuestion();
+    });
+
+    restartAllBtn.addEventListener("click", () => {
+      activeIndices = quizData.map((_, idx) => idx);
+      userAnswers = {};
+      currentStep = 0;
+      hintOpen = false;
+      allExpOpen = false;
+      renderQuestion();
+    });
+
+    // 초기 실행
+    renderQuestion();
+  </script>
+</body>
+</html>
